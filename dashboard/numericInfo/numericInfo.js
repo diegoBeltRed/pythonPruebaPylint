@@ -15,6 +15,9 @@ readReport("../").then(datos => {
         else if(i.type === "warning"){
             div.classList.add("warning");
         }
+        else if(i.type === "refactor"){
+            div.classList.add("refactor");
+        }
 
         div.innerHTML = `
             <p>Type: ${i.type}</p>

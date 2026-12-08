@@ -26,24 +26,36 @@ data.readRaw("").then(datos => {
 
 });
 
-data.readRadon("").then(datos => {
+data.readCC("").then(datos => {
+    const contenedor = document.getElementById("frameFuncInfo");
+    contenedor.innerHTML = "";
 
-    let data = Object.values(datos);
+    //Se insertan todas las funciones para ordenarlas por complejidad
+    let funciones = [];
 
-    for(let i of data){
-        for(let func of i){
-            console.log(func);
-            const div = document.createElement("div");
-
-            div.innerHTML = `
-                <p>${func.name}</p>
-                <p>${func.rank}</p>
-                <p>Complexity: ${func.complexity}</p>
-            `;
-
-            document.getElementById("frameFuncInfo").appendChild(div);
+    for(let [archivo, lista] of Object.entries(datos)){
+        for(let func of lista){
+            if(func.type === "class") continue; //Queremos las funciones y métodos, no las clases
+            func.archivo = archivo;
+            funciones.push(func);
         }
     }
 
+
+    for(let func of funciones.sort((a,b) => b.complexity - a.complexity).slice(0, 6)){
+
+        const div = document.createElement("div");
+        div.className = "funcCard";
+
+        div.innerHTML = `
+            <p class="funcFile">${func.archivo}</p>
+            <p class="funcName">${func.name}</p>
+            <p class="funcRank rank-${func.rank}">${func.rank}</p>
+            <p class="funcComplex">Complexity: ${func.complexity}</p>
+        `;
+
+        contenedor.appendChild(div);
+
+    }
 });
 
