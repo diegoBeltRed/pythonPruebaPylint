@@ -25,19 +25,19 @@ jobs:
     - name: Analysing the code with pylint
       run: |
         mkdir -p docs/pylint
-        pylint --exit-zero --output-format=json:docs/pylint/report.json $(git ls-files '*.py')
+        pylint --exit-zero --output-format=json:docs/pylint/pylint.json --recursive=y . 
 
     - name: Analysing the code with radon
       run: |
         mkdir -p docs/pylint
-        radon raw $(git ls-files '*.py') -j > docs/pylint/raw.json
-        radon cc $(git ls-files '*.py') -j > docs/pylint/radon.json
-        radon mi $(git ls-files '*.py') -j > docs/pylint/mi.json
+        radon raw .  -j > docs/pylint/radon_raw.json
+        radon cc . -j > docs/pylint/radon_cc.json
+        radon mi . -j > docs/pylint/radon_mi.json
 
     - name: Analysing the code with lizard
       run: |
         mkdir -p docs/pylint
-        lizard $(git ls-files '*.py') -xml > docs/pylint/lizard.xml
+        lizard . -xml > docs/pylint/lizard.xml
 
     - name: Commit report
       if: matrix.python-version == '3.10'
