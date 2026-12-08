@@ -1,0 +1,86 @@
+/* -------- CONFIGURACIÓN GENERAL -------- */
+/* Configuración del frame grande, color, bordes, bordes redondeados... */
+.grande{
+    border: 1px solid #000000;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 15px;
+    background-color: #41005b;
+}
+
+/* Configuración del cuerpo, color y tipo de fuente */
+body{
+    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    color:#ffffff;
+}
+
+/* Configuración del título del archivo, simplemente es centrarlo */
+.title{
+    display:block;
+    text-align: center;
+}
+
+/* Configuración de los botones, creo que todos serían iguales, no lo se, sino hacer clases */
+button{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+button img{
+    width: 20px;
+    height: 20px;
+}
+
+/* -------- CONFIGURACIÓN DE LA INFORMACIÓN NUMÉRICA -------- */
+
+/* Contenedor de numeric information, similar al frame grande */
+.numericInfo {
+    border: 1px solid #000000;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 15px;
+    background-color: #1c0027;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Los 6 datos están en forma de grid para poder verlos 3 a 3, 2 filas y 3 columnas */
+.numericInfoGrid{
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    column-gap: 40px;
+}
+
+/* Color general */
+.numericInfo p span {
+    text-align: center;
+    font-weight: bold;
+}
+
+/* Color específico */
+#conventions{
+    color:rgb(17, 138, 237);
+}
+#warnings{
+    color:rgb(186, 174, 6);
+}
+#errors{
+    color:red;
+}
+
+/* -------- CONFIGURACIÓN DE LA INFORMACIÓN DE FUNCIONES --------*/
+
+/* Contenedor de function information, similar al frame grande */
+.funcInfo{
+    border: 1px solid #000000;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 15px;
+    background-color: #1c0027;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+}
+

@@ -1,22 +1,38 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Dashboard</title>
+    <title>Diego's Python Dashboard</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-        <h1> Dashboard </h1>
+<div class="grande">
+        <h1><span id="title" class="title"></span></h1>
 
-        <div> <h2>Numeric info:</h2>
-            <p>Conventions: <span id="conventions"></span></p>
-            <p>Warnings: <span id="warnings"></span></p>
-            <p>Errors: <span id="errors"></span></p>
-            <a href="numericInfo/numericInfo.html">
-                <button>More info</button>
-            </a>
+        <div class="numericInfo"> <h2>Numeric Information</h2>
+            <div class="numericInfoGrid">
+                <p>LOC: <span id="LOC"></span></p>
+                <p>SLOC: <span id="SLOC"></span></p>
+                <p>LLOC: <span id="LLOC"></span></p>
+                <p>Conventions: <span id="conventions"></span></p>
+                <p>Warnings: <span id="warnings"></span></p>
+                <p>Errors: <span id="errors"></span></p>
+                <a href="numericInfo/numericInfo.html">
+                    
+                    <button><img src="img/info.png" alt="info"> More info</button>
+                </a>
+            </div>
+        </div>
+
+        <div class="funcInfo"> <h2>Function Information</h2>
+
+            <div id="frameFuncInfo"></div>
+
+
         </div>
         
         <script type="module" src="dashboard.js"></script>
 
+</div>
 </body>
 </html>

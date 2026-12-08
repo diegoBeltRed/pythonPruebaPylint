@@ -1,30 +1,28 @@
 import { readReport } from "../data.js";
 
-console.log("hola");
-
 const frame = document.getElementById("frame");
 
 readReport("../").then(datos => {
-    for(let msg of datos){
+    for(let i of datos){
         const div = document.createElement("div");
 
-        if(msg.type === "convention"){
+        if(i.type === "convention"){
             div.classList.add("convention");
         }
-        else if(msg.type === "error"){
+        else if(i.type === "error"){
             div.classList.add("error");
         }
-        else if(msg.type === "warning"){
+        else if(i.type === "warning"){
             div.classList.add("warning");
         }
 
         div.innerHTML = `
-            <p>Type: ${msg.type}</p>
+            <p>Type: ${i.type}</p>
             <p>Object: ${
-                msg.obj === "" ? "none" : msg.obj
+                i.obj === "" ? "none" : i.obj
             }</p>
-            <p>Line: ${msg.line}</p>
-            <p>Message: ${msg.message}</p>
+            <p>Line: ${i.line}</p>
+            <p>Message: ${i.message}</p>
         `;
 
         frame.appendChild(div);
