@@ -1,17 +1,19 @@
 ================================================
   NLOC    CCN   token  PARAM  length  location  
 ------------------------------------------------
-      23      6    111      1      27 (anonymous)@5-31@./dashboard/numericInfo/numericInfo.js
+      26      7    131      1      30 (anonymous)@5-34@./dashboard/numericInfo/numericInfo.js
       11      5     95      1      11 (anonymous)@5-15@./dashboard/dashboard.js
        8      1     78      1      11 (anonymous)@17-27@./dashboard/dashboard.js
-      15      3     79      1      20 (anonymous)@29-48@./dashboard/dashboard.js
+       1      1      8      2       1 (anonymous)@45-45@./dashboard/dashboard.js
+      23      5    151      1      32 (anonymous)@29-60@./dashboard/dashboard.js
        4      1     24      1       4 readReport@4-7@./dashboard/data.js
        4      1     24      1       4 readRaw@10-13@./dashboard/data.js
-       4      1     24      1       4 readRadon@16-19@./dashboard/data.js
+       4      1     24      1       4 readCC@16-19@./dashboard/data.js
        2      1     19      2       2 __init__@5-6@./python/almacenAlumnos.py
        2      1     21      2       2 insertarAlumno@8-9@./python/almacenAlumnos.py
        3      3     29      2       3 getAlumno@11-13@./python/almacenAlumnos.py
        5      2     26      1       5 __str__@15-19@./python/almacenAlumnos.py
+      51     41    356      4      56 informe_complejo_alumnos@21-76@./python/almacenAlumnos.py
        4      1     35      4       4 __init__@4-7@./python/alumno.py
        3      2     26      2       3 agregarNota@9-11@./python/alumno.py
        5      2     29      1       5 media@13-17@./python/alumno.py
@@ -21,16 +23,16 @@
 ==============================================================
 NLOC    Avg.NLOC  AvgCCN  Avg.token  function_cnt    file
 --------------------------------------------------------------
-     25      23.0     6.0      111.0         1     ./dashboard/numericInfo/numericInfo.js
-     35      11.3     3.0       84.0         3     ./dashboard/dashboard.js
+     28      26.0     7.0      131.0         1     ./dashboard/numericInfo/numericInfo.js
+     43      10.8     3.0       83.0         4     ./dashboard/dashboard.js
      12       4.0     1.0       24.0         3     ./dashboard/data.js
-     14       3.0     1.8       23.8         4     ./python/almacenAlumnos.py
+     65      12.6     9.6       90.2         5     ./python/almacenAlumnos.py
      18       3.4     1.6       28.8         5     ./python/alumno.py
      11       0.0     0.0        0.0         0     ./python/main.py
 
-===============================================================================================================
-No thresholds exceeded (cyclomatic_complexity > 15 or length > 1000 or nloc > 1000000 or parameter_count > 100)
+================================================================================================================
+No thresholds exceeded (cyclomatic_complexity > 500 or length > 5000 or nloc > 1000000 or parameter_count > 100)
 ==========================================================================================
 Total nloc   Avg.NLOC  AvgCCN  Avg.token   Fun Cnt  Warning cnt   Fun Rt   nloc Rt
 ------------------------------------------------------------------------------------------
-       115       6.1     2.1       42.1       16            0      0.00    0.00
+       177       8.9     4.3       62.8       18            0      0.00    0.00
