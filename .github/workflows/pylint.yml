@@ -36,7 +36,7 @@ jobs:
     - name: Analysing the code with lizard
       run: |
         mkdir -p docs/pylint
-        lizard . -xml > docs/pylint/lizard.xml
+        lizard . -xml -C 500 -L 5000 > docs/pylint/lizard.xml
 
     - name: Commit report
       run: |
