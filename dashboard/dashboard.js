@@ -1,30 +1,44 @@
 import * as data from "./data.js"
 
 
-//Lee de report.json y plasma las convenciones, avisos y errores
-data.readReport("").then(datos => {
-    let conventions = 0, warnings = 0, errors = 0;
-    for(let i of datos){
-        if(i.type === "convention") conventions+=1;
-        else if (i.type === "warning") warnings+=1;
-        else if (i.type === "error") errors+=1;
-    }
-    document.getElementById("conventions").textContent = conventions;
-    document.getElementById("warnings").textContent = warnings;
-    document.getElementById("errors").textContent = errors;
-});
+let datosReport = await data.readReport("");
 
-data.readRaw("").then(datos => {
-    let programa = Object.values(datos)[0];
-    let nombre = Object.keys(datos)[0];
+//Lógica de convenciones, errores, warnings
 
-    document.getElementById("title").textContent = nombre;
-    
-    document.getElementById("LOC").textContent = programa.loc;
-    document.getElementById("SLOC").textContent = programa.sloc;
-    document.getElementById("LLOC").textContent = programa.lloc;
+let conventions = 0, warnings = 0, errors = 0;
+for(let i of datosReport){
+    if(i.type === "convention") conventions+=1;
+    else if (i.type === "warning") warnings+=1;
+    else if (i.type === "error") errors+=1;
+}
+document.getElementById("conventions").textContent = conventions;
+document.getElementById("warnings").textContent = warnings;
+document.getElementById("errors").textContent = errors;
 
-});
+
+let datosRaw = await data.readRaw("");
+
+//Lógica de lectura de LOC, SLOC y LLOC
+
+let loc = 0; let sloc = 0; let lloc = 0;
+for(const [key, value] of Object.entries(datosRaw)){
+        
+    //El título es el directorio de donde está el proyecto python
+    document.getElementById("title").textContent = key.split("/")[0]+" Dashboard";
+
+    //Se van sumando las líneas de código de todos los archivos
+    loc += value.loc;
+    sloc += value.sloc;
+    lloc += value.lloc;
+}
+document.getElementById("LOC").textContent = loc;
+document.getElementById("SLOC").textContent = sloc;
+document.getElementById("LLOC").textContent = lloc;
+
+//Crear archivo histórico 
+
+
+
 
 data.readCC("").then(datos => {
     const contenedor = document.getElementById("frameFuncInfo");

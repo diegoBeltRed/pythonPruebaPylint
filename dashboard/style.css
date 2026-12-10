@@ -1,35 +1,50 @@
 /* -------- CONFIGURACIÓN GENERAL -------- */
 /* Configuración del frame grande, color, bordes, bordes redondeados... */
-.grande{
+.grande {
     border: 1px solid #000000;
     border-radius: 10px;
-    padding: 15px;
+    padding: 20px;
     margin: 15px;
     background-color: #41005b;
+    display: grid;
+    grid-template-columns: minmax(300px, auto) 1fr;
+    gap: 20px;
+    align-items: stretch;
+}
+
+.grande h1 {
+    grid-column: 1 / -1;
+    margin: 0 0 5px 0;
 }
 
 /* Configuración del cuerpo, color y tipo de fuente */
-body{
-    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
-    color:#ffffff;
+body {
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    color: #ffffff;
+    margin: 0;
 }
 
 /* Configuración del título del archivo, simplemente es centrarlo */
-.title{
-    display:block;
+.title {
+    display: block;
     text-align: center;
 }
 
 /* Configuración de los botones, creo que todos serían iguales, no lo se, sino hacer clases */
-button{
+button {
     display: flex;
     align-items: center;
     gap: 8px;
+    cursor: pointer;
 }
 
-button img{
+button img {
     width: 20px;
     height: 20px;
+}
+
+a {
+    text-decoration: none;
 }
 
 /* -------- CONFIGURACIÓN DE LA INFORMACIÓN NUMÉRICA -------- */
@@ -39,55 +54,70 @@ button img{
     border: 1px solid #000000;
     border-radius: 10px;
     padding: 15px;
-    margin: 15px;
     background-color: #1c0027;
-    max-width: 400px;
     display: flex;
     flex-direction: column;
 }
 
+.numericInfo h2,
+.funcInfo h2 {
+    margin-top: 0;
+}
+
 /* Los 6 datos están en forma de grid para poder verlos 3 a 3, 2 filas y 3 columnas */
-.numericInfoGrid{
+.numericInfoGrid {
     display: grid;
     grid-template-columns: repeat(3, auto);
     column-gap: 40px;
+    row-gap: 15px;
+    flex: 1;
+}
+
+.numericInfoGrid a {
+    grid-column: 1 / -1;
+    margin-top: auto;
+    width: fit-content;
+}
+
+.numericInfo p {
+    margin: 4px 0;
 }
 
 /* Color general */
 .numericInfo p span {
-    text-align: center;
+    display: block;
     font-weight: bold;
+    margin-top: 4px;
 }
 
 /* Color específico */
-#conventions{
-    color:rgb(17, 138, 237);
+#conventions {
+    color: rgb(17, 138, 237);
 }
-#warnings{
-    color:rgb(186, 174, 6);
+#warnings {
+    color: rgb(186, 174, 6);
 }
-#errors{
-    color:red;
+#errors {
+    color: red;
 }
 
 /* -------- CONFIGURACIÓN DE LA INFORMACIÓN DE FUNCIONES --------*/
 
 /* Contenedor de function information, similar al frame grande */
-.funcInfo{
+.funcInfo {
     border: 1px solid #000000;
     border-radius: 10px;
     padding: 15px;
-    margin: 15px;
     background-color: #1c0027;
-    width: fit-content;
     display: flex;
     flex-direction: column;
 }
 
 #frameFuncInfo {
     display: grid;
-    grid-template-columns: repeat(3, max-content);
+    grid-template-columns: repeat(3, 1fr);
     gap: 10px;
+    flex: 1;
 }
 
 .funcCard {
@@ -132,3 +162,8 @@ button img{
     font-size: 0.85em;
 }
 
+@media (max-width: 900px) {
+    .grande {
+        grid-template-columns: 1fr;
+    }
+}

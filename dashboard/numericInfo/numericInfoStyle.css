@@ -1,31 +1,82 @@
-.convention{
-    border: 1px solid #0aab85;
-    border-radius: 10px;
-    padding: 15px;
-    margin: 15px;
-    background-color: #f5f5f5;
+body {
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    color: #000000;
+    background-color: #ffffff;
+    margin: 0;
+    padding: 20px;
 }
 
-.error{
-    border: 1px solid #ff0000;
-    border-radius: 10px;
-    padding: 15px;
-    margin: 15px;
-    background-color: #f5f5f5;
+h1 {
+    text-align: center;
+    margin-top: 0;
 }
 
-.warning{
-    border: 1px solid #ffee00;
-    border-radius: 10px;
-    padding: 15px;
-    margin: 15px;
-    background-color: #f5f5f5;
+button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
 }
 
-.refactor{
+a {
+    text-decoration: none;
+    display: inline-block;
+}
+
+#frame {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin: 15px 0;
+}
+
+.convention,
+.error,
+.warning,
+.refactor {
+    border-radius: 10px;
+    padding: 15px;
+    background-color: #1c0027;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.convention p,
+.error p,
+.warning p,
+.refactor p {
+    margin: 4px 0;
+    word-break: break-word;
+}
+
+.convention {
+    border: 1px solid rgb(17, 138, 237);
+    border-left: 6px solid rgb(17, 138, 237);
+}
+
+.error {
+    border: 1px solid #f44336;
+    border-left: 6px solid #f44336;
+}
+
+.warning {
+    border: 1px solid rgb(186, 174, 6);
+    border-left: 6px solid rgb(186, 174, 6);
+}
+
+.refactor {
     border: 1px solid #cc00ff;
-    border-radius: 10px;
-    padding: 15px;
-    margin: 15px;
-    background-color: #f5f5f5;
+    border-left: 6px solid #cc00ff;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    #frame {
+        grid-template-columns: 1fr;
+    }
 }
